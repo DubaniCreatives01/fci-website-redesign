@@ -1,0 +1,91 @@
+---
+layout: null
+permalink: /signaturebuilder
+---
+layout: null
+permalink: /signaturebuilder
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FCI Signature Builder</title>
+  <style>
+    body{margin:0;padding:24px;background:#eef2f2;font-family:Arial,Helvetica,sans-serif;color:#1f2d2d}
+    .panel{max-width:650px;margin:0 auto 18px;padding:16px 20px;background:#fff6e5;border-left:5px solid #ff9f00;box-sizing:border-box}
+    .panel h1{margin:0 0 8px;color:#003839;font-size:20px}
+    .panel p{margin:6px 0;font-size:13px;line-height:20px}
+    .form{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:650px;margin:0 auto 18px}
+    label{font-size:12px;font-weight:bold;color:#557070}
+    input{width:100%;margin-top:5px;padding:10px;border:1px solid #9bb5b5;border-radius:4px;box-sizing:border-box;font:14px Arial,Helvetica,sans-serif;color:#1f2d2d;background:#fff}
+    .full{grid-column:1/-1}
+    button{border:0;border-radius:4px;padding:11px 16px;background:#003839;color:#fff;font-weight:bold;cursor:pointer}
+    button:hover{background:#00585a}
+    .copy-help{max-width:650px;margin:0 auto 8px;font-size:13px;color:#557070}
+    #copy-area{width:600px;max-width:calc(100vw - 48px);margin:0 auto;padding:24px;background:#fff;outline:2px dashed #9bb5b5;box-sizing:border-box}
+    @media(max-width:680px){.form{grid-template-columns:1fr}.full{grid-column:auto}}
+  </style>
+</head>
+<body>
+  <section class="panel">
+    <h1>FCI Signature Builder</h1>
+    <p>Enter the team member’s details below. The FCI branding stays locked so the design remains consistent.</p>
+    <p>This is the standard out-of-office version for everyday use. When finished, click inside the white signature, press <strong>Ctrl+A</strong>, then <strong>Ctrl+C</strong>, and paste into Outlook Automatic Replies.</p>
+  </section>
+
+  <form class="form" id="builder-form" onsubmit="return false">
+    <label>Name
+      <input id="name" value="Name Surname" autocomplete="name">
+    </label>
+    <label>Job title
+      <input id="title" value="Job Title" autocomplete="organization-title">
+    </label>
+    <label>Out of office from
+      <input id="start" value="[start date]">
+    </label>
+    <label>Expected return date
+      <input id="return" value="[return date]">
+    </label>
+    <button class="full" id="copy-button" type="button">Copy signature</button>
+  </form>
+
+  <p class="copy-help">Preview and copy area:</p>
+  <div id="copy-area" contenteditable="true" spellcheck="false">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;width:100%;">
+      <tr>
+        <td style="padding:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:21px;color:#1f2d2d;">
+          Dear client/s,<br><br>
+          Thank you for your email. I am currently out of the office from <strong id="preview-start">[start date]</strong> and expect to return on <strong id="preview-return">[return date]</strong>.<br>
+          I will attend to your email as soon as possible upon my return. For urgent matters, kindly contact your relevant building manager using the contact details provided via WhatsApp.<br><br>
+          Kind regards,<br><br>
+          <strong id="preview-name" style="font-size:17px;line-height:22px;color:#003839;">Name Surname</strong><br>
+          <span id="preview-title" style="font-size:13px;line-height:18px;color:#557070;">Job Title</span>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:0;">
+          <img src="https://fcichs.co.za/assets/email/fci-ooo-banner.png" width="600" height="230" alt="FCI Community Housing Services" border="0" style="display:block;width:100%;max-width:600px;height:auto;border:0;outline:none;text-decoration:none;">
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <script>
+    (function(){
+      const fields={name:document.getElementById('name'),title:document.getElementById('title'),start:document.getElementById('start'),ret:document.getElementById('return')};
+      const out={name:document.getElementById('preview-name'),title:document.getElementById('preview-title'),start:document.getElementById('preview-start'),ret:document.getElementById('preview-return')};
+      function update(){out.name.textContent=fields.name.value||'Name Surname';out.title.textContent=fields.title.value||'Job Title';out.start.textContent=fields.start.value||'[start date]';out.ret.textContent=fields.ret.value||'[return date]';}
+      Object.values(fields).forEach(function(field){field.addEventListener('input',update)});
+      document.getElementById('copy-button').addEventListener('click',function(){
+        const area=document.getElementById('copy-area');
+        const range=document.createRange();range.selectNodeContents(area);
+        const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+        try{document.execCommand('copy');this.textContent='Copied. Paste into Outlook';setTimeout(()=>this.textContent='Copy signature',2200)}catch(e){this.textContent='Select the white area and press Ctrl+C'}
+        selection.removeAllRanges();
+      });
+      update();
+    }());
+  </script>
+</body>
+</html>
