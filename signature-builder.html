@@ -23,7 +23,7 @@
 <body>
   <section class="panel">
     <h1>FCI Signature Builder</h1>
-    <p>Enter the team member’s details below. The FCI branding stays locked so the design remains consistent.</p>
+    <p>Enter the team member’s details below. The FCI branding is built as Outlook-safe HTML so it does not depend on an image loading.</p>
     <p>This is the standard out-of-office version for everyday use. When finished, click inside the white signature, press <strong>Ctrl+A</strong>, then <strong>Ctrl+C</strong>, and paste into Outlook Automatic Replies.</p>
   </section>
 
@@ -45,9 +45,9 @@
 
   <p class="copy-help">Preview and copy area:</p>
   <div id="copy-area" contenteditable="true" spellcheck="false">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;width:100%;">
+    <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;width:100%;max-width:600px;font-family:Arial,Helvetica,sans-serif;">
       <tr>
-        <td style="padding:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:21px;color:#1f2d2d;">
+        <td colspan="2" style="padding:0 0 16px;font-size:14px;line-height:21px;color:#1f2d2d;">
           Dear client/s,<br><br>
           Thank you for your email. I am currently out of the office from <strong id="preview-start">[start date]</strong> and expect to return on <strong id="preview-return">[return date]</strong>.<br>
           I will attend to your email as soon as possible upon my return. For urgent matters, kindly contact your relevant building manager using the contact details provided via WhatsApp.<br><br>
@@ -57,8 +57,22 @@
         </td>
       </tr>
       <tr>
-        <td style="padding:0;">
-          <img src="https://fcichs.co.za/assets/email/fci-ooo-banner.png" width="600" height="230" alt="FCI Community Housing Services" border="0" style="display:block;width:100%;max-width:600px;height:auto;border:0;outline:none;text-decoration:none;">
+        <td width="43%" style="padding:22px 18px;background:#004447;color:#ffffff;vertical-align:middle;border-top:5px solid #ff9f00;">
+          <strong style="display:block;font-size:36px;line-height:38px;letter-spacing:1px;color:#ffffff;">FCI</strong>
+          <span style="display:block;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:.5px;color:#ffffff;">COMMUNITY<br>HOUSING SERVICES</span>
+        </td>
+        <td width="57%" style="padding:18px 20px;background:#004447;color:#ffffff;vertical-align:middle;border-top:5px solid #ff9f00;">
+          <strong style="display:block;font-size:18px;line-height:22px;color:#ffffff;">FCI Community Housing Services</strong>
+          <span style="display:block;margin:7px 0 10px;border-top:2px solid #ff9f00;width:100%;"></span>
+          <span style="display:block;font-size:13px;line-height:21px;color:#ffffff;">Tel. 021 879 7363<br>info@fcichs.co.za<br>www.fcichs.co.za<br>West Tower Offices 2.4, Canal Walk<br>Century Boulevard, Century City, 7441</span>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2" style="padding:8px 12px;background:#004447;text-align:right;font-size:12px;line-height:18px;">
+          <a href="https://www.facebook.com/profile.php?id=61509013309661" style="color:#ff9f00;text-decoration:none;">Facebook</a>&nbsp;&nbsp;
+          <a href="https://x.com/FCIChs" style="color:#ff9f00;text-decoration:none;">X</a>&nbsp;&nbsp;
+          <a href="https://www.instagram.com/fcicommunityhousing/" style="color:#ff9f00;text-decoration:none;">Instagram</a>&nbsp;&nbsp;
+          <a href="https://www.linkedin.com/company/fci-community-housing-services" style="color:#ff9f00;text-decoration:none;">LinkedIn</a>
         </td>
       </tr>
     </table>
