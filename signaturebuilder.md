@@ -2,8 +2,6 @@
 layout: null
 permalink: /signaturebuilder
 ---
-<html lang="en">
-<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FCI Signature Builder</title>
@@ -91,8 +89,15 @@ permalink: /signaturebuilder
         const area=document.getElementById('copy-area');
         const range=document.createRange();range.selectNodeContents(area);
         const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
-        try{document.execCommand('copy');this.textContent='Copied. Paste into Outlook';setTimeout(()=>this.textContent='Copy signature',2200)}catch(e){this.textContent='Select the white area and press Ctrl+C'}
-        selection.removeAllRanges();
+        const button=this;
+        const html=area.innerHTML;
+        const plain=area.innerText;
+        function done(){button.textContent='Copied rich HTML. Paste into Outlook';setTimeout(()=>button.textContent='Copy signature',2600);selection.removeAllRanges();}
+        try{
+          if(navigator.clipboard && window.ClipboardItem){
+            navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]).then(done).catch(function(){document.execCommand('copy');done()});
+          }else{document.execCommand('copy');done();}
+        }catch(e){button.textContent='Select the white area and press Ctrl+C';}
       });
       update();
     }());
