@@ -2,9 +2,6 @@
 layout: null
 permalink: /signaturebuilder
 ---
-layout: null
-permalink: /signaturebuilder
----
 <!doctype html>
 <html lang="en">
 <head>
