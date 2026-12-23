@@ -4,9 +4,7 @@
 
     var EXPIRY_MS = Date.parse('2027-01-02T23:59:59+02:00');
     var STORAGE_PAUSED = 'fci-festive-2026-paused';
-    var STORAGE_BANNER = 'fci-festive-2026-banner-dismissed';
-    var ASSET_BASE = 'assets/festive-2026/';
-    var BULB_COLORS = ['#FFF6D8', '#F29F05', '#C44536', '#5C8F3D', '#FFD27A', '#FAF5EB'];
+    var BLINK_GROUPS = ['a', 'b', 'c', 'd'];
 
     if (!isFinite(EXPIRY_MS) || Date.now() > EXPIRY_MS) {
         return;
@@ -33,7 +31,6 @@
 
         var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var paused = safeGet(STORAGE_PAUSED) === '1';
-        var bannerDismissed = safeGet(STORAGE_BANNER) === '1';
 
         document.documentElement.classList.add('fci-festive-on');
         if (!reduceMotion) {
@@ -60,18 +57,6 @@
         garland.setAttribute('aria-hidden', 'true');
         document.body.appendChild(garland);
 
-        appendCorner('tl', ASSET_BASE + 'holly.svg');
-        appendCorner('tr', ASSET_BASE + 'star.svg');
-        appendCorner('bl', ASSET_BASE + 'ornament.svg');
-
-        var banner = buildBanner();
-        var syncBannerVisibility = function () {
-            var allowBanner = document.body.classList.contains('home-page') || window.innerWidth >= 768;
-            banner.hidden = bannerDismissed || !allowBanner;
-        };
-        syncBannerVisibility();
-        document.body.appendChild(banner);
-
         var toggle = buildToggle(paused);
         document.body.appendChild(toggle);
 
@@ -81,10 +66,7 @@
         }
 
         function refreshLayout() {
-            syncHeaderOffset();
             positionGarland(garland);
-            positionBanner(banner);
-            syncBannerVisibility();
             renderGarland(garland);
             if (particles) {
                 particles.resize();
@@ -94,9 +76,7 @@
         refreshLayout();
         window.addEventListener('resize', refreshLayout);
         window.addEventListener('scroll', function () {
-            syncHeaderOffset();
             positionGarland(garland);
-            positionBanner(banner);
         }, { passive: true });
 
         if (particles && !paused) {
@@ -123,18 +103,13 @@
             new MutationObserver(syncMenuState).observe(navMenu, { attributes: true, attributeFilter: ['class'] });
         }
 
-        banner.querySelector('.fci-festive-banner-close').addEventListener('click', function () {
-            bannerDismissed = true;
-            banner.hidden = true;
-            safeSet(STORAGE_BANNER, '1');
-        });
-
         toggle.addEventListener('click', function () {
             var nowPaused = !document.documentElement.classList.contains('fci-festive-paused');
             document.documentElement.classList.toggle('fci-festive-paused', nowPaused);
             toggle.setAttribute('aria-pressed', nowPaused ? 'true' : 'false');
             toggle.setAttribute('aria-label', nowPaused ? 'Show festive animations' : 'Hide festive animations');
-            toggle.querySelector('.fci-festive-toggle-label').textContent = nowPaused ? 'Show festive' : 'Hide festive';
+            toggle.querySelector('.fci-festive-toggle-label').textContent = nowPaused ? 'Show festive lights' : 'Hide festive lights';
+            toggle.querySelector('.fci-festive-toggle-icon').innerHTML = toggleIconMarkup(nowPaused);
             safeSet(STORAGE_PAUSED, nowPaused ? '1' : '0');
             if (particles) {
                 if (nowPaused) {
@@ -146,30 +121,11 @@
         });
     }
 
-    function appendCorner(slot, src) {
-        var wrap = document.createElement('div');
-        wrap.className = 'fci-festive-corner fci-festive-corner-' + slot;
-        wrap.setAttribute('aria-hidden', 'true');
-        var img = document.createElement('img');
-        img.src = src;
-        img.alt = '';
-        wrap.appendChild(img);
-        document.body.appendChild(wrap);
-    }
-
-    function buildBanner() {
-        var banner = document.createElement('div');
-        banner.className = 'fci-festive-banner';
-        banner.id = 'fci-festive-banner';
-        banner.setAttribute('role', 'status');
-        banner.innerHTML =
-            '<img class="fci-festive-banner-star" src="' + ASSET_BASE + 'star.svg" alt="">' +
-            '<span class="fci-festive-banner-text">' +
-                '<span class="fci-festive-banner-text-full">Season\'s greetings from FCI Community Housing Services</span>' +
-                '<span class="fci-festive-banner-text-short">Season\'s greetings from FCI</span>' +
-            '</span>' +
-            '<button type="button" class="fci-festive-banner-close" aria-label="Dismiss festive greeting">&times;</button>';
-        return banner;
+    function toggleIconMarkup(paused) {
+        if (paused) {
+            return '<path d="M6.2 4.4v15.2L18.8 12 6.2 4.4z" fill="#F7C948"/>';
+        }
+        return '<rect x="6" y="5" width="3.2" height="14" rx="0.8" fill="#F7C948"/><rect x="14.8" y="5" width="3.2" height="14" rx="0.8" fill="#F7C948"/>';
     }
 
     function buildToggle(paused) {
@@ -180,82 +136,95 @@
         toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
         toggle.setAttribute('aria-label', paused ? 'Show festive animations' : 'Hide festive animations');
         toggle.innerHTML =
-            '<svg class="fci-festive-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none">' +
-                '<path d="M4 7c4 4 12 4 16 0" stroke="#F29F05" stroke-width="1.6" stroke-linecap="round"/>' +
-                '<circle cx="7" cy="11" r="1.7" fill="#FFF6D8"/>' +
-                '<circle cx="12" cy="13.2" r="1.7" fill="#C44536"/>' +
-                '<circle cx="17" cy="11" r="1.7" fill="#5C8F3D"/>' +
+            '<svg class="fci-festive-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">' +
+                toggleIconMarkup(paused) +
             '</svg>' +
-            '<span class="fci-festive-toggle-label">' + (paused ? 'Show festive' : 'Hide festive') + '</span>';
+            '<span class="fci-festive-toggle-label">' + (paused ? 'Show festive lights' : 'Hide festive lights') + '</span>';
         return toggle;
-    }
-
-    function syncHeaderOffset() {
-        var header = document.querySelector('.main-header');
-        var bottom = 80;
-        if (header) {
-            bottom = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
-        }
-        document.documentElement.style.setProperty('--fci-festive-header-bottom', bottom + 'px');
     }
 
     function positionGarland(garland) {
         var header = document.querySelector('.main-header');
         var top = 0;
         if (header) {
-            top = Math.max(0, Math.round(header.getBoundingClientRect().bottom - 6));
+            top = Math.max(0, Math.round(header.getBoundingClientRect().bottom - 1));
         }
         garland.style.top = top + 'px';
     }
 
-    function positionBanner(banner) {
-        var header = document.querySelector('.main-header');
-        var top = 96;
-        if (header) {
-            var extra = window.innerWidth < 768 ? 36 : 28;
-            top = Math.round(header.getBoundingClientRect().bottom + extra);
+    function awardClearance(width) {
+        if (!document.body.classList.contains('home-page') || width < 769) {
+            return { left: 0, right: 0 };
         }
-        banner.style.top = top + 'px';
+        var tag = document.querySelector('.hero-award-tag-wrapper');
+        if (tag) {
+            var rect = tag.getBoundingClientRect();
+            if (rect.width > 0) {
+                if (rect.left < width / 2) {
+                    return { left: Math.round(rect.right + 10), right: 0 };
+                }
+                return { left: 0, right: Math.max(0, Math.round(width - rect.left + 10)) };
+            }
+        }
+        return width < 992 ? { left: 120, right: 0 } : { left: 0, right: 196 };
     }
 
     function renderGarland(garland) {
         var width = Math.max(document.documentElement.clientWidth, 320);
-        var spacing = width < 520 ? 34 : 46;
-        var sag = width < 520 ? 13 : 16;
-        var count = Math.ceil(width / spacing) + 1;
-        var awardGap = document.body.classList.contains('home-page') && width >= 992 ? 168 : 0;
-        var d = 'M 0 5';
-        var bulbs = '';
+        var height = width < 992 ? 56 : 64;
+        var swag = width < 520 ? 42 : 54;
+        var sag = width < 520 ? 11 : 14;
+        var clearance = awardClearance(width);
+        var startX = clearance.left;
+        var usable = Math.max(swag * 2, width - clearance.left - clearance.right);
+        var count = Math.ceil(usable / swag);
+        var wires = '';
+        var drops = '';
+        var leds = '';
         var i;
+
         for (i = 0; i < count; i += 1) {
-            var x1 = i * spacing;
-            var x2 = (i + 1) * spacing;
-            var mid = (x1 + x2) / 2;
-            d += ' Q ' + mid + ' ' + (5 + sag) + ' ' + x2 + ' 5';
-            if (awardGap && mid > width - awardGap) {
+            var x1 = startX + i * swag;
+            var x2 = Math.min(startX + usable, startX + (i + 1) * swag);
+            if (x2 - x1 < 12) {
                 continue;
             }
-            var color = BULB_COLORS[i % BULB_COLORS.length];
-            var delay = ((i % 8) * 0.22).toFixed(2);
-            var cy = 8 + sag;
-            bulbs +=
-                '<g class="fci-festive-bulb" style="color:' + color + '">' +
-                    '<line x1="' + mid + '" y1="' + (5 + sag - 1) + '" x2="' + mid + '" y2="' + (cy - 3) + '" stroke="#3A2A18" stroke-width="1"/>' +
-                    '<circle class="fci-festive-bulb-glow" cx="' + mid + '" cy="' + cy + '" r="6.2" fill="' + color + '" style="animation-delay:' + delay + 's"/>' +
-                    '<circle class="fci-festive-bulb-core" cx="' + mid + '" cy="' + cy + '" r="3.3" fill="' + color + '" style="animation-delay:' + delay + 's"/>' +
-                '</g>';
+            var mid = (x1 + x2) / 2;
+            wires += '<path class="fci-festive-wire" d="M ' + x1.toFixed(1) + ' 1.5 Q ' + mid.toFixed(1) + ' ' + (1.5 + sag) + ' ' + x2.toFixed(1) + ' 1.5"/>';
+
+            var dropXs = [x1 + (x2 - x1) * 0.28, mid, x1 + (x2 - x1) * 0.74];
+            var d;
+            for (d = 0; d < dropXs.length; d += 1) {
+                var x = dropXs[d];
+                if (x > startX + usable - 4) {
+                    continue;
+                }
+                var hang = 10 + ((i * 3 + d * 5) % 7) * 3.4;
+                var yAttach = 1.5 + sag * (1 - Math.pow((x - mid) / ((x2 - x1) / 2 || 1), 2));
+                var yLed = Math.min(height - 8, yAttach + hang);
+                var group = BLINK_GROUPS[(i + d) % BLINK_GROUPS.length];
+                var delay = (((i * 0.17) + (d * 0.29)) % 1.8).toFixed(2);
+                drops += '<line class="fci-festive-drop" x1="' + x.toFixed(1) + '" y1="' + yAttach.toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + (yLed - 2.4).toFixed(1) + '"/>';
+                leds +=
+                    '<g class="fci-festive-led fci-festive-led-' + group + '" style="animation-delay:' + delay + 's">' +
+                        '<circle class="fci-festive-led-bloom" cx="' + x.toFixed(1) + '" cy="' + yLed.toFixed(1) + '" r="6.4" fill="#F29F05"/>' +
+                        '<circle class="fci-festive-led-glow" cx="' + x.toFixed(1) + '" cy="' + yLed.toFixed(1) + '" r="3.5" fill="#F7C948"/>' +
+                        '<circle class="fci-festive-led-core" cx="' + x.toFixed(1) + '" cy="' + yLed.toFixed(1) + '" r="1.45" fill="#FFF8E1"/>' +
+                    '</g>';
+            }
         }
+
         garland.innerHTML =
-            '<svg viewBox="0 0 ' + width + ' 42" preserveAspectRatio="none" aria-hidden="true">' +
-                '<path class="fci-festive-cord" d="' + d + '"/>' +
-                bulbs +
+            '<svg viewBox="0 0 ' + width + ' ' + height + '" preserveAspectRatio="none" aria-hidden="true">' +
+                wires + drops + leds +
             '</svg>';
     }
 
     function createParticles(canvas) {
         var ctx = canvas.getContext('2d', { alpha: true });
-        var flakes = [];
-        var sparkles = [];
+        var snow = [];
+        var bokeh = [];
+        var stars = [];
         var rafId = 0;
         var running = false;
         var width = 0;
@@ -276,39 +245,74 @@
 
         function seed() {
             var mobile = width < 768;
-            var flakeCount = mobile ? 20 : 38;
-            var sparkleCount = mobile ? 8 : 14;
-            flakes = [];
-            sparkles = [];
+            snow = [];
+            bokeh = [];
+            stars = [];
             var i;
-            for (i = 0; i < flakeCount; i += 1) {
-                flakes.push(makeFlake(true));
+            for (i = 0; i < (mobile ? 14 : 24); i += 1) {
+                snow.push(makeSnow(true));
             }
-            for (i = 0; i < sparkleCount; i += 1) {
-                sparkles.push(makeSparkle(true));
+            for (i = 0; i < (mobile ? 7 : 12); i += 1) {
+                bokeh.push(makeBokeh());
+            }
+            for (i = 0; i < (mobile ? 8 : 14); i += 1) {
+                stars.push(makeStar());
             }
         }
 
-        function makeFlake(anywhere) {
+        function makeSnow(anywhere) {
             return {
                 x: Math.random() * width,
-                y: anywhere ? Math.random() * height : -8,
-                r: 0.8 + Math.random() * 1.8,
-                s: 0.28 + Math.random() * 0.55,
-                drift: 0.25 + Math.random() * 0.45,
+                y: anywhere ? Math.random() * height : -6,
+                r: 0.6 + Math.random() * 1.15,
+                s: 0.18 + Math.random() * 0.32,
+                drift: 0.12 + Math.random() * 0.28,
                 phase: Math.random() * Math.PI * 2,
-                a: 0.28 + Math.random() * 0.4
+                a: 0.16 + Math.random() * 0.22
             };
         }
 
-        function makeSparkle(anywhere) {
+        function makeBokeh() {
             return {
                 x: Math.random() * width,
-                y: anywhere ? Math.random() * height : Math.random() * height,
-                r: 0.7 + Math.random() * 1.3,
+                y: Math.random() * height,
+                r: 10 + Math.random() * 22,
                 phase: Math.random() * Math.PI * 2,
-                speed: 0.012 + Math.random() * 0.02
+                speed: 0.004 + Math.random() * 0.007,
+                drift: 0.04 + Math.random() * 0.08
             };
+        }
+
+        function makeStar() {
+            return {
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: 2.2 + Math.random() * 2.8,
+                phase: Math.random() * Math.PI * 2,
+                speed: 0.018 + Math.random() * 0.03
+            };
+        }
+
+        function drawStar(x, y, r, alpha) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.strokeStyle = 'rgba(255, 248, 225,' + alpha + ')';
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(0, -r);
+            ctx.lineTo(0, r);
+            ctx.moveTo(-r, 0);
+            ctx.lineTo(r, 0);
+            ctx.stroke();
+            ctx.strokeStyle = 'rgba(247, 201, 72,' + (alpha * 0.7) + ')';
+            ctx.lineWidth = 0.6;
+            ctx.beginPath();
+            ctx.moveTo(-r * 0.45, -r * 0.45);
+            ctx.lineTo(r * 0.45, r * 0.45);
+            ctx.moveTo(r * 0.45, -r * 0.45);
+            ctx.lineTo(-r * 0.45, r * 0.45);
+            ctx.stroke();
+            ctx.restore();
         }
 
         function frame() {
@@ -317,29 +321,49 @@
             }
             ctx.clearRect(0, 0, width, height);
             var i;
-            for (i = 0; i < flakes.length; i += 1) {
-                var f = flakes[i];
-                f.phase += 0.01;
-                f.y += f.s;
-                f.x += Math.sin(f.phase) * f.drift;
-                if (f.y > height + 6) {
-                    flakes[i] = makeFlake(false);
+
+            for (i = 0; i < bokeh.length; i += 1) {
+                var orb = bokeh[i];
+                orb.phase += orb.speed;
+                orb.y += orb.drift * 0.15;
+                if (orb.y - orb.r > height) {
+                    orb.y = -orb.r;
+                }
+                var pulse = 0.08 + (Math.sin(orb.phase) + 1) * 0.05;
+                var glow = ctx.createRadialGradient(orb.x, orb.y, 0, orb.x, orb.y, orb.r);
+                glow.addColorStop(0, 'rgba(247, 201, 72,' + pulse + ')');
+                glow.addColorStop(0.45, 'rgba(242, 159, 5,' + (pulse * 0.35) + ')');
+                glow.addColorStop(1, 'rgba(242, 159, 5, 0)');
+                ctx.fillStyle = glow;
+                ctx.beginPath();
+                ctx.arc(orb.x, orb.y, orb.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            for (i = 0; i < snow.length; i += 1) {
+                var flake = snow[i];
+                flake.phase += 0.008;
+                flake.y += flake.s;
+                flake.x += Math.sin(flake.phase) * flake.drift;
+                if (flake.y > height + 4) {
+                    snow[i] = makeSnow(false);
                     continue;
                 }
                 ctx.beginPath();
-                ctx.fillStyle = 'rgba(250, 245, 235,' + f.a + ')';
-                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 248, 225,' + flake.a + ')';
+                ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
                 ctx.fill();
             }
-            for (i = 0; i < sparkles.length; i += 1) {
-                var sp = sparkles[i];
-                sp.phase += sp.speed;
-                var glow = 0.15 + (Math.sin(sp.phase) + 1) * 0.28;
-                ctx.beginPath();
-                ctx.fillStyle = 'rgba(242, 159, 5,' + glow + ')';
-                ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
-                ctx.fill();
+
+            for (i = 0; i < stars.length; i += 1) {
+                var star = stars[i];
+                star.phase += star.speed;
+                var twinkle = Math.max(0, Math.sin(star.phase));
+                if (twinkle > 0.12) {
+                    drawStar(star.x, star.y, star.r * (0.7 + twinkle * 0.5), 0.18 + twinkle * 0.55);
+                }
             }
+
             rafId = window.requestAnimationFrame(frame);
         }
 
@@ -364,15 +388,10 @@
     }
 
     function teardownAll() {
-        document.documentElement.classList.remove('fci-festive-on', 'fci-festive-motion', 'fci-festive-paused');
-        ['fci-festive-root', 'fci-festive-garland', 'fci-festive-banner', 'fci-festive-toggle'].forEach(function (id) {
+        document.documentElement.classList.remove('fci-festive-on', 'fci-festive-motion', 'fci-festive-paused', 'fci-festive-menu-open');
+        ['fci-festive-root', 'fci-festive-garland', 'fci-festive-toggle'].forEach(function (id) {
             var node = document.getElementById(id);
             if (node && node.parentNode) {
-                node.parentNode.removeChild(node);
-            }
-        });
-        document.querySelectorAll('.fci-festive-corner').forEach(function (node) {
-            if (node.parentNode) {
                 node.parentNode.removeChild(node);
             }
         });

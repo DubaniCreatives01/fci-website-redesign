@@ -7,14 +7,13 @@ After that instant the client script does not render anything.
 
 ## What it adds
 
-- Twinkling Christmas string lights hung from the site header
-- Lightweight drifting snow and golden sparkles
-- Corner holly / star accents and a dismissible greeting badge in the hero/header
+- Warm-gold architectural fairy lights hung from the navbar, with staggered blink
+- Soft golden bokeh, 4-point star sparkles, and light snow flurries
 - A pause/hide toggle (bottom-left)
 - Automatic disable after the expiry timestamp
-- `prefers-reduced-motion` support (static lights, no snow)
+- `prefers-reduced-motion` support (steady lights, no particles)
 
-All overlay layers use `pointer-events: none` except the greeting dismiss control and the toggle, so links, forms, and navigation stay usable. Nothing in this module changes document flow, so there is no layout shift.
+All overlay layers use `pointer-events: none` except the toggle, so links, forms, and navigation stay usable. Nothing in this module changes document flow, so there is no layout shift.
 
 ## Touchpoints to remove on 3 January 2027
 

@@ -4,15 +4,13 @@
     --fci-festive-teal: #0E4D52;
     --fci-festive-teal-deep: #003333;
     --fci-festive-gold: #F29F05;
-    --fci-festive-olive: #5C8F3D;
-    --fci-festive-cream: #FAF5EB;
-    --fci-festive-warm-white: #FFF6D8;
-    --fci-festive-red: #C44536;
-    --fci-festive-pine: #2F6B32;
+    --fci-festive-gold-bright: #F7C948;
+    --fci-festive-champagne: #FFF8E1;
+    --fci-festive-wire: #E4C37A;
 }
 
 html.fci-festive-on .main-header {
-    box-shadow: 0 10px 28px rgba(242, 159, 5, 0.16);
+    box-shadow: 0 12px 28px rgba(0, 51, 51, 0.28), 0 1px 0 rgba(247, 201, 72, 0.28);
 }
 
 .fci-festive-root {
@@ -35,7 +33,7 @@ html.fci-festive-on .main-header {
     position: fixed;
     left: 0;
     width: 100%;
-    height: 42px;
+    height: 64px;
     z-index: 102;
     pointer-events: none;
     overflow: visible;
@@ -44,126 +42,82 @@ html.fci-festive-on .main-header {
 .fci-festive-garland svg {
     display: block;
     width: 100%;
-    height: 42px;
+    height: 64px;
     overflow: visible;
 }
 
-.fci-festive-cord {
+.fci-festive-wire {
     fill: none;
-    stroke: #3A2A18;
-    stroke-width: 1.6;
+    stroke: var(--fci-festive-wire);
+    stroke-width: 0.85;
     stroke-linecap: round;
-    filter: drop-shadow(0 1px 0 rgba(242, 159, 5, 0.25));
+    opacity: 0.78;
 }
 
-.fci-festive-bulb-glow {
-    opacity: 0.42;
+.fci-festive-drop {
+    stroke: var(--fci-festive-wire);
+    stroke-width: 0.7;
+    stroke-linecap: round;
+    opacity: 0.7;
 }
 
-.fci-festive-bulb-core {
+.fci-festive-led {
     transform-box: fill-box;
     transform-origin: center;
+    filter: drop-shadow(0 0 3px rgba(247, 201, 72, 0.85));
 }
 
-html.fci-festive-motion .fci-festive-bulb-glow,
-html.fci-festive-motion .fci-festive-bulb-core {
-    animation: fci-festive-twinkle 2.6s ease-in-out infinite;
+.fci-festive-led-bloom {
+    opacity: 0.55;
 }
 
-@keyframes fci-festive-twinkle {
-    0%, 100% { opacity: 0.55; }
-    45% { opacity: 1; }
-    70% { opacity: 0.72; }
+.fci-festive-led-glow {
+    opacity: 0.82;
 }
 
-.fci-festive-corner {
-    position: fixed;
-    z-index: 91;
-    pointer-events: none;
-    width: 72px;
-    height: auto;
-    opacity: 0.92;
-    filter: drop-shadow(0 6px 10px rgba(0, 51, 51, 0.18));
+.fci-festive-led-core {
+    opacity: 1;
 }
 
-.fci-festive-corner img {
-    display: block;
-    width: 100%;
-    height: auto;
+html.fci-festive-motion .fci-festive-led-a {
+    animation: fci-festive-blink-a 1.35s steps(1, end) infinite;
 }
 
-.fci-festive-corner-tl {
-    top: calc(var(--fci-festive-header-bottom, 112px) + 10px);
-    left: 8px;
-    width: 64px;
+html.fci-festive-motion .fci-festive-led-b {
+    animation: fci-festive-blink-b 1.85s steps(1, end) infinite;
 }
 
-.fci-festive-corner-tr {
-    top: calc(var(--fci-festive-header-bottom, 112px) + 12px);
-    right: 10px;
-    width: 42px;
+html.fci-festive-motion .fci-festive-led-c {
+    animation: fci-festive-blink-c 2.25s steps(1, end) infinite;
 }
 
-.fci-festive-corner-bl {
-    bottom: 84px;
-    left: 18px;
-    width: 38px;
+html.fci-festive-motion .fci-festive-led-d {
+    animation: fci-festive-blink-d 1.55s steps(1, end) infinite;
 }
 
-.fci-festive-banner {
-    position: fixed;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 103;
-    pointer-events: auto;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    max-width: min(520px, calc(100vw - 28px));
-    padding: 8px 10px 8px 14px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, rgba(14, 77, 82, 0.94), rgba(0, 51, 51, 0.94));
-    border: 1px solid rgba(242, 159, 5, 0.55);
-    box-shadow: 0 10px 28px rgba(0, 51, 51, 0.28), 0 0 18px rgba(242, 159, 5, 0.18);
-    color: var(--fci-festive-cream);
-    font-family: 'Plus Jakarta Sans', Inter, sans-serif;
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    line-height: 1.3;
+@keyframes fci-festive-blink-a {
+    0%, 42% { opacity: 1; }
+    43%, 78% { opacity: 0.08; }
+    79%, 100% { opacity: 1; }
 }
 
-.fci-festive-banner[hidden] {
-    display: none;
+@keyframes fci-festive-blink-b {
+    0%, 28% { opacity: 0.1; }
+    29%, 68% { opacity: 1; }
+    69%, 100% { opacity: 0.1; }
 }
 
-.fci-festive-banner-star {
-    flex: 0 0 auto;
-    width: 16px;
-    height: 16px;
+@keyframes fci-festive-blink-c {
+    0%, 18% { opacity: 1; }
+    19%, 36% { opacity: 0.12; }
+    37%, 74% { opacity: 1; }
+    75%, 100% { opacity: 0.1; }
 }
 
-.fci-festive-banner-text {
-    flex: 1 1 auto;
-}
-
-.fci-festive-banner-close {
-    flex: 0 0 auto;
-    width: 28px;
-    height: 28px;
-    border: 0;
-    border-radius: 50%;
-    background: rgba(250, 245, 235, 0.12);
-    color: var(--fci-festive-cream);
-    font-size: 1.05rem;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.fci-festive-banner-close:hover,
-.fci-festive-banner-close:focus-visible {
-    background: rgba(242, 159, 5, 0.28);
-    outline: none;
+@keyframes fci-festive-blink-d {
+    0%, 50% { opacity: 0.14; }
+    51%, 86% { opacity: 1; }
+    87%, 100% { opacity: 0.14; }
 }
 
 .fci-festive-toggle {
@@ -175,15 +129,29 @@ html.fci-festive-motion .fci-festive-bulb-core {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
+    width: 46px;
+    height: 46px;
     padding: 0;
-    border: 1px solid rgba(242, 159, 5, 0.5);
+    border: 1px solid rgba(247, 201, 72, 0.42);
     border-radius: 50%;
-    background: rgba(0, 51, 51, 0.92);
-    color: var(--fci-festive-cream);
-    box-shadow: 0 10px 24px rgba(0, 51, 51, 0.28);
+    background: rgba(0, 51, 51, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: var(--fci-festive-champagne);
+    box-shadow: 0 10px 24px rgba(0, 51, 51, 0.28), inset 0 1px 0 rgba(255, 248, 225, 0.08);
     cursor: pointer;
+}
+
+.fci-festive-toggle:hover,
+.fci-festive-toggle:focus-visible {
+    border-color: rgba(247, 201, 72, 0.8);
+    outline: none;
+}
+
+.fci-festive-toggle-icon {
+    width: 16px;
+    height: 16px;
+    display: block;
 }
 
 .fci-festive-toggle-label {
@@ -194,87 +162,40 @@ html.fci-festive-motion .fci-festive-bulb-core {
     clip: rect(0 0 0 0);
 }
 
-.fci-festive-toggle:hover,
-.fci-festive-toggle:focus-visible {
-    border-color: var(--fci-festive-gold);
-    outline: none;
-}
-
-.fci-festive-toggle-icon {
-    width: 18px;
-    height: 18px;
-    display: block;
-}
-
 .fci-festive-toggle[aria-pressed="true"] {
-    background: rgba(14, 77, 82, 0.96);
+    background: rgba(14, 77, 82, 0.82);
 }
 
 html.fci-festive-paused .fci-festive-root,
-html.fci-festive-paused .fci-festive-garland,
-html.fci-festive-paused .fci-festive-corner,
-html.fci-festive-paused .fci-festive-banner {
+html.fci-festive-paused .fci-festive-garland {
     display: none;
 }
 
-/* Keep the hanging Reside award tag clear of the corner star. */
-body.home-page .fci-festive-corner-tr {
-    display: none;
-}
-
-html.fci-festive-menu-open .fci-festive-garland,
-html.fci-festive-menu-open .fci-festive-corner,
-html.fci-festive-menu-open .fci-festive-banner {
+html.fci-festive-menu-open .fci-festive-garland {
     display: none;
 }
 
 @media (max-width: 991px) {
-    .fci-festive-corner-tl {
-        left: 6px;
-        width: 48px;
-    }
-
-    .fci-festive-corner-tr {
-        right: 8px;
-        width: 32px;
-    }
-
-    .fci-festive-corner-bl {
-        bottom: 78px;
-        width: 30px;
-    }
-
-    .fci-festive-banner {
-        font-size: 0.74rem;
-        padding: 7px 8px 7px 12px;
-        max-width: calc(100vw - 20px);
+    .fci-festive-garland,
+    .fci-festive-garland svg {
+        height: 56px;
     }
 
     .fci-festive-toggle {
         left: 12px;
         bottom: 16px;
-        width: 44px;
-        height: 44px;
-    }
-}
-
-@media (max-width: 420px) {
-    .fci-festive-banner-text-full {
-        display: none;
-    }
-}
-
-@media (min-width: 421px) {
-    .fci-festive-banner-text-short {
-        display: none;
+        width: 42px;
+        height: 42px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html.fci-festive-motion .fci-festive-bulb-glow,
-    html.fci-festive-motion .fci-festive-bulb-core {
+    html.fci-festive-motion .fci-festive-led-a,
+    html.fci-festive-motion .fci-festive-led-b,
+    html.fci-festive-motion .fci-festive-led-c,
+    html.fci-festive-motion .fci-festive-led-d {
         animation: none;
-        opacity: 0.95;
+        opacity: 1;
     }
 
     .fci-festive-canvas {
