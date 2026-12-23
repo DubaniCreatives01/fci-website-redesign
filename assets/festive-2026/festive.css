@@ -1,0 +1,283 @@
+/* TEMP FESTIVE 2026 — isolated overlay. Remove this file with assets/festive-2026/ after 2 Jan 2027. */
+
+:root {
+    --fci-festive-teal: #0E4D52;
+    --fci-festive-teal-deep: #003333;
+    --fci-festive-gold: #F29F05;
+    --fci-festive-olive: #5C8F3D;
+    --fci-festive-cream: #FAF5EB;
+    --fci-festive-warm-white: #FFF6D8;
+    --fci-festive-red: #C44536;
+    --fci-festive-pine: #2F6B32;
+}
+
+html.fci-festive-on .main-header {
+    box-shadow: 0 10px 28px rgba(242, 159, 5, 0.16);
+}
+
+.fci-festive-root {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.fci-festive-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.fci-festive-garland {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    height: 42px;
+    z-index: 102;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.fci-festive-garland svg {
+    display: block;
+    width: 100%;
+    height: 42px;
+    overflow: visible;
+}
+
+.fci-festive-cord {
+    fill: none;
+    stroke: #3A2A18;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    filter: drop-shadow(0 1px 0 rgba(242, 159, 5, 0.25));
+}
+
+.fci-festive-bulb-glow {
+    opacity: 0.42;
+}
+
+.fci-festive-bulb-core {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+html.fci-festive-motion .fci-festive-bulb-glow,
+html.fci-festive-motion .fci-festive-bulb-core {
+    animation: fci-festive-twinkle 2.6s ease-in-out infinite;
+}
+
+@keyframes fci-festive-twinkle {
+    0%, 100% { opacity: 0.55; }
+    45% { opacity: 1; }
+    70% { opacity: 0.72; }
+}
+
+.fci-festive-corner {
+    position: fixed;
+    z-index: 91;
+    pointer-events: none;
+    width: 72px;
+    height: auto;
+    opacity: 0.92;
+    filter: drop-shadow(0 6px 10px rgba(0, 51, 51, 0.18));
+}
+
+.fci-festive-corner img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.fci-festive-corner-tl {
+    top: calc(var(--fci-festive-header-bottom, 112px) + 10px);
+    left: 8px;
+    width: 64px;
+}
+
+.fci-festive-corner-tr {
+    top: calc(var(--fci-festive-header-bottom, 112px) + 12px);
+    right: 10px;
+    width: 42px;
+}
+
+.fci-festive-corner-bl {
+    bottom: 84px;
+    left: 18px;
+    width: 38px;
+}
+
+.fci-festive-banner {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 103;
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: min(520px, calc(100vw - 28px));
+    padding: 8px 10px 8px 14px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(14, 77, 82, 0.94), rgba(0, 51, 51, 0.94));
+    border: 1px solid rgba(242, 159, 5, 0.55);
+    box-shadow: 0 10px 28px rgba(0, 51, 51, 0.28), 0 0 18px rgba(242, 159, 5, 0.18);
+    color: var(--fci-festive-cream);
+    font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+}
+
+.fci-festive-banner[hidden] {
+    display: none;
+}
+
+.fci-festive-banner-star {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+}
+
+.fci-festive-banner-text {
+    flex: 1 1 auto;
+}
+
+.fci-festive-banner-close {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(250, 245, 235, 0.12);
+    color: var(--fci-festive-cream);
+    font-size: 1.05rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.fci-festive-banner-close:hover,
+.fci-festive-banner-close:focus-visible {
+    background: rgba(242, 159, 5, 0.28);
+    outline: none;
+}
+
+.fci-festive-toggle {
+    position: fixed;
+    left: 16px;
+    bottom: 24px;
+    z-index: 9998;
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid rgba(242, 159, 5, 0.5);
+    border-radius: 50%;
+    background: rgba(0, 51, 51, 0.92);
+    color: var(--fci-festive-cream);
+    box-shadow: 0 10px 24px rgba(0, 51, 51, 0.28);
+    cursor: pointer;
+}
+
+.fci-festive-toggle-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+.fci-festive-toggle:hover,
+.fci-festive-toggle:focus-visible {
+    border-color: var(--fci-festive-gold);
+    outline: none;
+}
+
+.fci-festive-toggle-icon {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
+
+.fci-festive-toggle[aria-pressed="true"] {
+    background: rgba(14, 77, 82, 0.96);
+}
+
+html.fci-festive-paused .fci-festive-root,
+html.fci-festive-paused .fci-festive-garland,
+html.fci-festive-paused .fci-festive-corner,
+html.fci-festive-paused .fci-festive-banner {
+    display: none;
+}
+
+/* Keep the hanging Reside award tag clear of the corner star. */
+body.home-page .fci-festive-corner-tr {
+    display: none;
+}
+
+html.fci-festive-menu-open .fci-festive-garland,
+html.fci-festive-menu-open .fci-festive-corner,
+html.fci-festive-menu-open .fci-festive-banner {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    .fci-festive-corner-tl {
+        left: 6px;
+        width: 48px;
+    }
+
+    .fci-festive-corner-tr {
+        right: 8px;
+        width: 32px;
+    }
+
+    .fci-festive-corner-bl {
+        bottom: 78px;
+        width: 30px;
+    }
+
+    .fci-festive-banner {
+        font-size: 0.74rem;
+        padding: 7px 8px 7px 12px;
+        max-width: calc(100vw - 20px);
+    }
+
+    .fci-festive-toggle {
+        left: 12px;
+        bottom: 16px;
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media (max-width: 420px) {
+    .fci-festive-banner-text-full {
+        display: none;
+    }
+}
+
+@media (min-width: 421px) {
+    .fci-festive-banner-text-short {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.fci-festive-motion .fci-festive-bulb-glow,
+    html.fci-festive-motion .fci-festive-bulb-core {
+        animation: none;
+        opacity: 0.95;
+    }
+
+    .fci-festive-canvas {
+        display: none;
+    }
+}
