@@ -1,0 +1,204 @@
+/* TEMP FESTIVE 2026 — isolated overlay. Remove this file with assets/festive-2026/ after 2 Jan 2027. */
+
+:root {
+    --fci-festive-teal: #0E4D52;
+    --fci-festive-teal-deep: #003333;
+    --fci-festive-gold: #F29F05;
+    --fci-festive-gold-bright: #F7C948;
+    --fci-festive-champagne: #FFF8E1;
+    --fci-festive-wire: #E4C37A;
+}
+
+html.fci-festive-on .main-header {
+    box-shadow: 0 12px 28px rgba(0, 51, 51, 0.28), 0 1px 0 rgba(247, 201, 72, 0.28);
+}
+
+.fci-festive-root {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.fci-festive-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.fci-festive-garland {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    height: 64px;
+    z-index: 102;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.fci-festive-garland svg {
+    display: block;
+    width: 100%;
+    height: 64px;
+    overflow: visible;
+}
+
+.fci-festive-wire {
+    fill: none;
+    stroke: var(--fci-festive-wire);
+    stroke-width: 0.85;
+    stroke-linecap: round;
+    opacity: 0.78;
+}
+
+.fci-festive-drop {
+    stroke: var(--fci-festive-wire);
+    stroke-width: 0.7;
+    stroke-linecap: round;
+    opacity: 0.7;
+}
+
+.fci-festive-led {
+    transform-box: fill-box;
+    transform-origin: center;
+    filter: drop-shadow(0 0 3px rgba(247, 201, 72, 0.85));
+}
+
+.fci-festive-led-bloom {
+    opacity: 0.55;
+}
+
+.fci-festive-led-glow {
+    opacity: 0.82;
+}
+
+.fci-festive-led-core {
+    opacity: 1;
+}
+
+html.fci-festive-motion .fci-festive-led-a {
+    animation: fci-festive-blink-a 1.35s steps(1, end) infinite;
+}
+
+html.fci-festive-motion .fci-festive-led-b {
+    animation: fci-festive-blink-b 1.85s steps(1, end) infinite;
+}
+
+html.fci-festive-motion .fci-festive-led-c {
+    animation: fci-festive-blink-c 2.25s steps(1, end) infinite;
+}
+
+html.fci-festive-motion .fci-festive-led-d {
+    animation: fci-festive-blink-d 1.55s steps(1, end) infinite;
+}
+
+@keyframes fci-festive-blink-a {
+    0%, 42% { opacity: 1; }
+    43%, 78% { opacity: 0.08; }
+    79%, 100% { opacity: 1; }
+}
+
+@keyframes fci-festive-blink-b {
+    0%, 28% { opacity: 0.1; }
+    29%, 68% { opacity: 1; }
+    69%, 100% { opacity: 0.1; }
+}
+
+@keyframes fci-festive-blink-c {
+    0%, 18% { opacity: 1; }
+    19%, 36% { opacity: 0.12; }
+    37%, 74% { opacity: 1; }
+    75%, 100% { opacity: 0.1; }
+}
+
+@keyframes fci-festive-blink-d {
+    0%, 50% { opacity: 0.14; }
+    51%, 86% { opacity: 1; }
+    87%, 100% { opacity: 0.14; }
+}
+
+.fci-festive-toggle {
+    position: fixed;
+    left: 16px;
+    bottom: 24px;
+    z-index: 9998;
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid rgba(247, 201, 72, 0.42);
+    border-radius: 50%;
+    background: rgba(0, 51, 51, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: var(--fci-festive-champagne);
+    box-shadow: 0 10px 24px rgba(0, 51, 51, 0.28), inset 0 1px 0 rgba(255, 248, 225, 0.08);
+    cursor: pointer;
+}
+
+.fci-festive-toggle:hover,
+.fci-festive-toggle:focus-visible {
+    border-color: rgba(247, 201, 72, 0.8);
+    outline: none;
+}
+
+.fci-festive-toggle-icon {
+    width: 16px;
+    height: 16px;
+    display: block;
+}
+
+.fci-festive-toggle-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+.fci-festive-toggle[aria-pressed="true"] {
+    background: rgba(14, 77, 82, 0.82);
+}
+
+html.fci-festive-paused .fci-festive-root,
+html.fci-festive-paused .fci-festive-garland {
+    display: none;
+}
+
+html.fci-festive-menu-open .fci-festive-garland {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    .fci-festive-garland,
+    .fci-festive-garland svg {
+        height: 56px;
+    }
+
+    .fci-festive-toggle {
+        left: 12px;
+        bottom: 16px;
+        width: 42px;
+        height: 42px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.fci-festive-motion .fci-festive-led-a,
+    html.fci-festive-motion .fci-festive-led-b,
+    html.fci-festive-motion .fci-festive-led-c,
+    html.fci-festive-motion .fci-festive-led-d {
+        animation: none;
+        opacity: 1;
+    }
+
+    .fci-festive-canvas {
+        display: none;
+    }
+}
