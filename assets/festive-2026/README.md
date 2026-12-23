@@ -7,13 +7,15 @@ After that instant the client script does not render anything.
 
 ## What it adds
 
-- Warm-gold architectural fairy lights hung from the navbar, with staggered blink
-- Soft golden bokeh, 4-point star sparkles, and light snow flurries
+- Full-width warm-gold architectural fairy lights hung flush under the navbar gold border, with staggered chase, twinkle, and pulse flashes
+- Raining Christmas sparkles: 4-point gold stars, gold glitter motes, and snow flurries drifting down the page
 - A pause/hide toggle (bottom-left)
 - Automatic disable after the expiry timestamp
 - `prefers-reduced-motion` support (steady lights, no particles)
 
 All overlay layers use `pointer-events: none` except the toggle, so links, forms, and navigation stay usable. Nothing in this module changes document flow, so there is no layout shift.
+
+The string-lights layer sits below the sticky header and the homepage Reside Gold Award ribbon, so the ribbon stays crisp while lights continue across the full viewport.
 
 ## Touchpoints to remove on 3 January 2027
 
